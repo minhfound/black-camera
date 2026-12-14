@@ -1,23 +1,11 @@
-const state = document.getElementById('state');
-const status = document.getElementById('status');
 const toggle = document.getElementById('toggle');
 
-function render(enabled) {
-  toggle.checked = enabled;
-  state.textContent = enabled ? 'On' : 'Off';
-  status.textContent = enabled
-    ? 'Sites receive a solid black camera stream.'
-    : 'Sites use your real camera.';
-}
-
 chrome.storage.local.get({ enabled: true }, (result) => {
-  render(result.enabled !== false);
+  toggle.checked = result.enabled !== false;
 });
 
 toggle.addEventListener('change', () => {
-  const enabled = toggle.checked;
-  chrome.storage.local.set({ enabled });
-  render(enabled);
+  chrome.storage.local.set({ enabled: toggle.checked });
 });
 
 document.getElementById('reload').addEventListener('click', async () => {
