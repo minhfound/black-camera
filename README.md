@@ -130,7 +130,7 @@ cover.
 - `manifest.json` - MV3 manifest at the repo root, loads the two content scripts
 - `background.js` - toolbar badge reflecting the on/off switch
 - `popup.html`, `popup.js` - popup UI: header `Enabled` switch, **This page**
-  status card, **Reload this tab** action, footer status
+  status card, **Reload this tab** action, hint line
 - `content/bridge.js` - isolated-world state bridge (reads `chrome.storage`)
 - `content/inject.js` - page-world `getUserMedia` patch
 - `icons/` - toolbar icons (orange camera with `M` in the lens)

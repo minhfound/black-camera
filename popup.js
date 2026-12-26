@@ -2,8 +2,6 @@ const toggle = document.getElementById('toggle');
 const badge = document.getElementById('badge');
 const pageBar = document.getElementById('pageBar');
 const reloadBtn = document.getElementById('reload');
-const footerText = document.getElementById('footerText');
-const footerDot = document.getElementById('footerDot');
 
 const state = {
   enabled: true,
@@ -21,8 +19,6 @@ function render() {
     pageBar.textContent = "Can't use this page";
     pageBar.classList.remove('on');
     reloadBtn.disabled = true;
-    footerText.textContent = 'Not available on this page';
-    footerDot.classList.remove('on');
     return;
   }
 
@@ -33,8 +29,6 @@ function render() {
     : 'Using your real camera';
   pageBar.classList.toggle('on', enabled);
   reloadBtn.disabled = false;
-  footerText.textContent = enabled ? 'Active on this page' : 'Extension is off';
-  footerDot.classList.toggle('on', enabled);
 }
 
 chrome.storage.local.get({ enabled: true }, (result) => {
