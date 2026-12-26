@@ -7,6 +7,8 @@ light stays off.
 Works on `discord.com`, `meet.google.com`, `teams.microsoft.com`, `zoom.us`,
 Jitsi and any other site that uses the browser's standard camera API.
 
+![Black Camera popup](docs/popup.png)
+
 ## Install
 
 1. Open `chrome://extensions` (Chrome, Edge, Brave, Opera).
