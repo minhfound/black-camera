@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Black Camera",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Hands web call sites a solid black camera stream instead of your real webcam.",
   "minimum_chrome_version": "111",
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab"],
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

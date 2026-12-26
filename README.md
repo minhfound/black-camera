@@ -11,7 +11,8 @@ Jitsi and any other site that uses the browser's standard camera API.
 
 1. Open `chrome://extensions` (Chrome, Edge, Brave, Opera).
 2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and select the `extension` folder.
+3. Click **Load unpacked** and select this folder (the one containing
+   `manifest.json`).
 4. Pin **Black Camera** to the toolbar.
 5. Reload any call tab that was already open.
 
@@ -19,11 +20,15 @@ Jitsi and any other site that uses the browser's standard camera API.
 
 - Join a call and turn your camera on. The site receives a solid 1280x720 black
   stream.
-- Click the toolbar icon to switch between the black feed and your real camera.
-  Turn the camera off and on again in the call after changing the switch, or use
-  the popup's **Reload this tab** button.
+- Click the toolbar icon to open the popup. The **Enabled** switch in the header
+  toggles between the black feed and your real camera.
+- The **This page** card shows whether the current tab can be covered (`Active`,
+  `Off`, or `N/A` on browser-internal pages), and **Reload this tab** reloads it
+  so the change applies. Turn the camera off and on again in the call instead if
+  you prefer.
 - Microphone audio passes through untouched. Only the video track is replaced.
 - The switch applies to every `http://` and `https://` page, including iframes.
+- The header shows the `minhfound` label and the M-lens camera icon.
 
 ## How it works
 
@@ -122,9 +127,14 @@ cover.
 
 ## Files
 
-- `manifest.json` - MV3 manifest, loads the two content scripts
+- `manifest.json` - MV3 manifest at the repo root, loads the two content scripts
 - `background.js` - toolbar badge reflecting the on/off switch
-- `popup.html`, `popup.js` - toggle and reload button
+- `popup.html`, `popup.js` - popup UI: header `Enabled` switch, **This page**
+  status card, **Reload this tab** action, footer status
 - `content/bridge.js` - isolated-world state bridge (reads `chrome.storage`)
 - `content/inject.js` - page-world `getUserMedia` patch
-- `icons/` - toolbar icons
+- `icons/` - toolbar icons (orange camera with `M` in the lens)
+
+Because `manifest.json` lives in the repo root, load the repo folder itself as
+the unpacked extension. If you previously loaded an `extension` subfolder, remove
+that entry from `chrome://extensions` first.
